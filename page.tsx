@@ -17,6 +17,7 @@ import { MainNavbar } from "@/components/layout/main-navbar";
 import Silk from "../components/Silk";
 import Demo from "../components/ui/demo"; // Assuming demo.tsx is in components/ui
 import { Pricing2 } from "@/components/ui/pricing-cards";
+import {HeroSection} from "@/components/Herosection";
 
 export default function Home() {
     return (
@@ -31,37 +32,7 @@ export default function Home() {
           "kurtulmasını" ve tüm ekran genişliğini kaplamasını sağlar.
           Orijinal 'min-w-[calc(100vh)]' hatası da kaldırılmıştır.
         */}
-                <section
-                    className="relative min-h-[calc(100vh)] w-screen left-1/2 -translate-x-1/2 flex items-center justify-center text-center overflow-hidden"
-                >
-                    {/* Silk arka planı, 'absolute inset-0' ile bu 'section'ı kaplar */}
-                    <div className="absolute inset-0 z-0 w-full h-full">
-                        <Silk
-                            speed={5}
-                            scale={1}
-                            color="#528435"
-                            noiseIntensity={1.5}
-                            rotation={0}
-                        />
-                    </div>
-
-                    {/* Hero içeriği, 'z-10' ile Silk'in üzerinde kalır */}
-                    <div className="relative z-10 px-4 sm:px-6 lg:px-8">
-                        <h1 className="text-5xl md:text-7xl font-bold text-neutral-50 mb-8">
-                            Cüzdan360
-                        </h1>
-                        <p className="max-w-2xl mx-auto text-lg text-neutral-200 sm:text-xl">
-                            Finansal durumunuzu 360 derece yönetin. Bütçenizi planlayın,
-                            harcamalarınızı takip edin ve finansal hedeflerinize ulaşın.
-                        </p>
-                        <div className="mt-8 flex justify-center">
-                            <Link href="/login">
-                                <Button size="lg">Hemen Başla</Button>
-                            </Link>
-                        </div>
-                    </div>
-                </section>
-
+                <HeroSection />
                 {/* Features Section */}
                 <section id="features" className="py-20 sm:py-32">
                     <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -120,7 +91,7 @@ export default function Home() {
                                         durumunuzu tahmin eder. Olası nakit akışı sorunlarını
                                         önceden tespit etmenize ve yatırım fırsatlarını
                                         değerlendirmenize olanak tanır. Cüzdan360 ile finansal
-                                        s                   geleceğinizi bugünden şekillendirin.
+                                        geleceğinizi bugünden şekillendirin.
                                     </p>
                                 </CardContent>
                             </Card>
@@ -128,7 +99,7 @@ export default function Home() {
                     </div>
                 </section>
 
-                i       {/* Pricing Section */}
+               
                 <section id="pricing" className="py-20 sm:py-32">
                     <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                         <Pricing2 />
@@ -145,7 +116,7 @@ export default function Home() {
                         </div>
                         <div className="mt-12 mx-auto max-w-3xl">
                             <Accordion type="single" collapsible className="w-full">
-                                _   <AccordionItem value="item-1">
+                                <AccordionItem value="item-1">
                                 <AccordionTrigger className="text-white">
                                     Cüzdan360 nedir?
                                 </AccordionTrigger>
@@ -170,18 +141,18 @@ export default function Home() {
                                         Hangi planı seçmeliyim?
                                     </AccordionTrigger>
                                     <AccordionContent className="text-neutral-300">
-                                        s                   Başlangıç için "Ücretsiz" planımızı deneyebilirsiniz. Daha
+                                        Başlangıç için "Ücretsiz" planımızı deneyebilirsiniz. Daha
                                         kapsamlı özellikler için "Bireysel" planımız en popüler
                                         seçenektir. İşletmeler için ise "KOBİ" planımız tüm
                                         ihtiyaçlarınızı karşılayacaktır.
                                     </AccordionContent>
-                                    N </AccordionItem>
+                                    </AccordionItem>
                                 <AccordionItem value="item-4">
                                     <AccordionTrigger className="text-white">
                                         Mobil uygulamanız var mı?
                                     </AccordionTrigger>
                                     <AccordionContent className="text-neutral-300">
-                                        Click                   Şu an için sadece web uygulaması olarak hizmet veriyoruz.
+                                        Şu an için sadece web uygulaması olarak hizmet veriyoruz.
                                         Ancak mobil uygulamamız geliştirme aşamasındadır ve yakında
                                         kullanıma sunulacaktır.
                                     </AccordionContent>
@@ -197,26 +168,26 @@ export default function Home() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                             <div className="text-center md:text-left">
                                 <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-white">
-                                    Click                   Finansal Özgürlüğe Adım Atın
+                                    Finansal Özgürlüğe Adım Atın
                                 </h2>
                                 <p className="mt-6 text-lg text-neutral-300">
                                     Cüzdan360 ile paranızın kontrolünü elinize alın ve hedeflerinize
                                     daha hızlı ulaşın.
                                 </p>
                                 <div className="mt-8">
-                                    Click                 <Link href="/login">
+                                    <Link href="/login">
                                     <Button size="lg">Ücretsiz Başlayın</Button>
                                 </Link>
                                 </div>
                             </div>
-                            Click               <div className="flex justify-center">
+                            <div className="flex justify-center">
                             <Image
                                 // 'next/image' hatası için 'src' URL'i düzeltildi.
                                 src="https://images.unsplash.com/photo-1559526324-c1f275fbfa32?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                                 alt="Finansal Özgürlük"
                                 width={500}
                                 height={300}
-                                Click                   className="rounded-lg shadow-2xl"
+                                className="rounded-lg shadow-2xl"
                             />
                         </div>
                         </div>
@@ -225,14 +196,14 @@ export default function Home() {
 
                 {/* Contact Section */}
                 <section id="contact" className="py-20 sm:py-32">
-                    Click           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                     <Demo />
                 </div>
                 </section>
 
                 {/* Footer */}
                 <footer className="border-t border-gray-700">
-                    Click           <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
+                    <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
                     <p className="text-sm text-neutral-400">
                         &copy; {new Date().getFullYear()} Cüzdan360. Tüm hakları saklıdır.
                     </p>
@@ -240,7 +211,7 @@ export default function Home() {
                         <Link
                             href="#"
                             className="text-sm text-neutral-400 hover:text-white"
-                            Click               >
+                            >
                             Gizlilik Politikası
                         </Link>
                         <Link
