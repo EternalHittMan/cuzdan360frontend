@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 // Types and Enums
 // --------------------------------
 
-enum AuthView {
+export enum AuthView {
     SIGN_IN = "sign-in",
     SIGN_UP = "sign-up",
     FORGOT_PASSWORD = "forgot-password",
@@ -62,8 +62,12 @@ type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
 // Main Auth Component
 // --------------------------------
 
-function Auth({ className, ...props }: React.ComponentProps<"div">) {
-    const [state, setState] = React.useState<AuthState>({ view: AuthView.SIGN_IN });
+interface AuthProps extends React.ComponentProps<"div"> {
+    initialView?: AuthView;
+}
+
+function Auth({ className, initialView = AuthView.SIGN_IN, ...props }: AuthProps) {
+    const [state, setState] = React.useState<AuthState>({ view: initialView });
 
     const setView = React.useCallback((view: AuthView) => {
         setState((prev) => ({ ...prev, view }));
@@ -232,15 +236,15 @@ function AuthSignIn({ onForgotPassword, onSignUp }: AuthSignInProps) {
     const onSubmit = async (data: SignInFormValues) => {
         setFormState((prev) => ({ ...prev, isLoading: true, error: null }));
 
-        // Adım 1'de tanımladığımız URL'i al
+        // Adım 1\'de tanımladığımız URL\'i al
         const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
 
         try {
-            // Backend API'sine fetch isteği yap (Adım 3'te eklediğimiz yeni endpoint'e)
+            // Backend API\'sine fetch isteği yap (Adım 3\'te eklediğimiz yeni endpoint\'e)
             const response = await fetch(`${apiBaseUrl}/api/Auth/login-email`, {
-                method: 'POST',
+                method: \'POST\',
                 headers: {
-                    'Content-Type': 'application/json',
+                    \'Content-Type\': \'application/json\',
                 },
                 body: JSON.stringify({
                     email: data.email,
@@ -251,15 +255,15 @@ function AuthSignIn({ onForgotPassword, onSignUp }: AuthSignInProps) {
             const result = await response.json();
 
             if (!response.ok) {
-                // Backend'den gelen hata mesajını göster (result.error veya result.message)
+                // Backend\'den gelen hata mesajını göster (result.error veya result.message)
                 setFormState((prev) => ({ ...prev, error: result.error || result.message || "Bilinmeyen bir hata oluştu" }));
             } else {
                 // Başarılı giriş
                 console.log("Giriş başarılı:", result);
                 if (result.token) {
-                    // Token'ı localStorage'a kaydet ve kullanıcıyı dashboard'a yönlendir
-                    localStorage.setItem('authToken', result.token);
-                    window.location.href = '/dashboard'; // Dashboard'a yönlendir
+                    // Token\'ı localStorage\'a kaydet ve kullanıcıyı dashboard\'a yönlendir
+                    localStorage.setItem(\'authToken\', result.token);
+                    window.location.href = \'/dashboard\'; // Dashboard\'a yönlendir
                 } else if (result.requiresOtp) {
                     // OTP gerekiyorsa kullanıcıyı bilgilendir
                     alert(result.message);
@@ -289,7 +293,7 @@ function AuthSignIn({ onForgotPassword, onSignUp }: AuthSignInProps) {
 
             <AuthError message={formState.error} />
 
-            <AuthForm<SignInFormValues> onSubmit={handleSubmit(onSubmit)}>
+            <AuthForm<SignInFormValues> onSubmit={handleSubmit(onSubmit)}>\
                 <div className="space-y-2">
                     <Label htmlFor="email">E-posta</Label>
                     <Input
@@ -407,12 +411,12 @@ function AuthSignUp({ onSignIn }: AuthSignUpProps) {
             // await new Promise((resolve) => setTimeout(resolve, 1500)); 
 
             const response = await fetch(`${apiBaseUrl}/api/Auth/register`, {
-                method: 'POST',
+                method: \'POST\',
                 headers: {
-                    'Content-Type': 'application/json',
+                    \'Content-Type\': \'application/json\',
                 },
                 body: JSON.stringify({
-                    // Backend modeli 'Username' bekliyor, 'name' değil
+                    // Backend modeli \'Username\' bekliyor, \'name\' değil
                     username: data.name,
                     email: data.email,
                     password: data.password,
@@ -422,11 +426,11 @@ function AuthSignUp({ onSignIn }: AuthSignUpProps) {
             const result = await response.json();
 
             if (!response.ok) {
-                // Backend'den gelen hata mesajını göster (result.error veya result.message)
+                // Backend\'den gelen hata mesajını göster (result.error veya result.message)
                 setFormState((prev) => ({ ...prev, error: result.error || result.message || "Kayıt sırasında bir hata oluştu" }));
             } else {
                 // Başarılı kayıt
-                alert(result.message || 'Kayıt başarılı! Lütfen e-posta adresinize gönderilen doğrulama linkine tıklayın.');
+                alert(result.message || \'Kayıt başarılı! Lütfen e-posta adresinize gönderilen doğrulama linkine tıklayın.\');
                 onSignIn(); // Kullanıcıyı giriş ekranına yönlendir
             }
         } catch (err) {
@@ -451,7 +455,7 @@ function AuthSignUp({ onSignIn }: AuthSignUpProps) {
 
             <AuthError message={formState.error} />
 
-            <AuthForm<SignUpFormValues> onSubmit={handleSubmit(onSubmit)}>
+            <AuthForm<SignUpFormValues> onSubmit={handleSubmit(onSubmit)}>\
                 <div className="space-y-2">
                     <Label htmlFor="name">İsim</Label>
                     <Input
@@ -626,7 +630,7 @@ function AuthForgotPassword({ onSignIn, onSuccess }: AuthForgotPasswordProps) {
 
             <AuthError message={formState.error} />
 
-            <AuthForm<ForgotPasswordFormValues> onSubmit={handleSubmit(onSubmit)}>
+            <AuthForm<ForgotPasswordFormValues> onSubmit={handleSubmit(onSubmit)}>\
                 <div className="space-y-2">
                     <Label htmlFor="email">E-posta</Label>
                     <Input
@@ -704,7 +708,7 @@ function AuthResetSuccess({ onSignIn }: AuthResetSuccessProps) {
             </Button>
 
             <p className="mt-6 text-xs text-muted-foreground">
-                E-posta almadınız mı? Spam'ı kontrol edin veya{" "}
+                E-posta almadınız mı? Spam\'ı kontrol edin veya{" "}
                 <Button variant="link" className="h-auto p-0 text-xs">
                     başka bir e-posta deneyin
                 </Button>
