@@ -7,24 +7,20 @@ import { PageHeader } from "@/components/layout/page-header";
 import { InvestmentsTable } from "@/components/investments/investments-table";
 import { BackgroundGradient } from '@/components/ui/background-gradient';
 import { AddAssetForm } from "@/components/investments/add-asset-form";
-import { getTransactions, deleteTransaction } from '@/lib/services/transactionService';
+import { getAssets, deleteAsset } from '@/lib/services/assetService';
 import { useToast } from "@/hooks/use-toast";
-import type { Transaction } from "@/lib/types";
+import type { UserAsset } from "@/lib/types";
 
 export default function InvestmentsPage() {
   const { toast } = useToast();
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [assets, setAssets] = useState<UserAsset[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchTransactions = useCallback(async () => {
+  const fetchAssets = useCallback(async () => {
     try {
       setIsLoading(true);
-      const allTransactions = await getTransactions();
-      // Filter strictly for Assets (TransactionType = 0) which we defined as 'Income'/'Asset Addition' in the form
-      // In a real app we might have a specific 'Asset' type or checking AssetTypeId
-      // For now, based on AddAssetForm, we save them as Type 0.
-      const assetTransactions = allTransactions.filter(t => t.transactionType === 0);
-      setTransactions(assetTransactions);
+      const data = await getAssets();
+      setAssets(data);
     } catch (error) {
       toast({
         variant: "destructive",
@@ -37,19 +33,19 @@ export default function InvestmentsPage() {
   }, [toast]);
 
   useEffect(() => {
-    fetchTransactions();
-  }, [fetchTransactions]);
+    fetchAssets();
+  }, [fetchAssets]);
 
-  const handleDeleteTransaction = async (id: number) => {
+  const handleDeleteAsset = async (id: number) => {
     if (!confirm("Bu varlığı silmek istediğinize emin misiniz?")) return;
 
     try {
-      await deleteTransaction(id);
+      await deleteAsset(id);
       toast({
         title: "Başarılı",
         description: "Varlık silindi.",
       });
-      fetchTransactions(); // Refresh list
+      fetchAssets(); // Refresh list
     } catch (error) {
       toast({
         variant: "destructive",
@@ -64,14 +60,14 @@ export default function InvestmentsPage() {
       <PageHeader title="Varlıklarım" />
       <main className="p-4 md:p-6">
         <div className="space-y-6">
-          <AddAssetForm onAssetAdded={fetchTransactions} />
+          <AddAssetForm onAssetAdded={fetchAssets} />
           <BackgroundGradient className="rounded-lg" animate={false}>
             <Card>
               <CardHeader>
                 <CardTitle>Varlıklarım</CardTitle>
               </CardHeader>
               <CardContent>
-                <InvestmentsTable transactions={transactions} onDelete={handleDeleteTransaction} />
+                <InvestmentsTable assets={assets} onDelete={handleDeleteAsset} />
               </CardContent>
             </Card>
           </BackgroundGradient>

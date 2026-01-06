@@ -53,7 +53,7 @@ export default function DashboardPage() {
                 setNewsFeed(fData.newsFeed || []);
 
                 setSummary(summaryData);
-
+                console.log("Dashboard Summary Data:", summaryData); // DEBUG: Check structure and casing
             } catch (err: any) {
                 console.error("Dashboard yüklenirken hata:", err);
                 setError(err.message || "Veriler yüklenirken bir hata oluştu.");

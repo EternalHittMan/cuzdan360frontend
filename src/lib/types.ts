@@ -87,6 +87,85 @@ export interface CurrencyRate {
     change: number;
 }
 
+// --- New Asset/Debt Interfaces ---
+export interface UserAsset {
+    id: number;
+    userId: number;
+    assetTypeId: number;
+    amount: number;
+    assetType: AssetType;
+
+    // New Fields
+    averageCost: number;
+    symbol?: string;
+    assetCategory: string;
+
+    // Computed/Live
+    currentPrice?: number;
+    totalValue?: number;
+    profitLoss?: number;
+    profitLossPercent?: number;
+    currency?: string;
+}
+
+export interface UserDebt {
+    id: number;
+    userId: number;
+    title: string;
+    amount: number;
+    assetTypeId: number;
+    dueDate?: string;
+    lenderName?: string;
+    createdAt: string;
+    assetType: AssetType;
+
+    // New Fields
+    currencySymbol: string;
+    initialAmount: number;
+    interestRate: number;
+    totalInstallments: number;
+    remainingInstallments: number;
+}
+
+export interface CreateAssetRequest {
+    assetTypeId: number;
+    amount: number;
+    averageCost: number;
+    symbol?: string;
+    assetCategory?: string;
+}
+
+export interface UpdateAssetRequest {
+    amount: number;
+    averageCost: number;
+    symbol?: string;
+}
+
+export interface CreateDebtRequest {
+    title: string;
+    amount: number;
+    assetTypeId: number;
+    dueDate?: string;
+    lenderName?: string;
+
+    currencySymbol?: string;
+    initialAmount?: number;
+    interestRate?: number;
+    totalInstallments?: number;
+    remainingInstallments?: number;
+}
+
+export interface UpdateDebtRequest {
+    title: string;
+    amount: number;
+    dueDate?: string;
+    lenderName?: string;
+
+    interestRate?: number;
+    totalInstallments?: number;
+    remainingInstallments?: number;
+}
+
 // --- Dashboard Summary Types (Matching Backend DTOs) ---
 export interface ChartDataPoint {
     label: string;
@@ -121,6 +200,8 @@ export interface UpcomingPaymentDto {
 
 export interface DashboardSummary {
     totalNetWorth: number;
+    totalAssets: number; // New Field
+    totalDebts: number;  // New Field
     monthlyIncome: number;
     monthlyExpense: number;
     netWorthDistribution: ChartDataPoint[];
@@ -129,4 +210,10 @@ export interface DashboardSummary {
     sourceFlows: SourceFlow[];
     upcomingPayments: UpcomingPaymentDto[];
     recentTransactions: Transaction[]; // Re-using existing Transaction interface
+}
+
+// Helper specific for Dashboard Data DTO (Finance Controller)
+export interface DashboardData {
+    currencyRates: CurrencyRate[];
+    newsFeed: NewsArticle[];
 }

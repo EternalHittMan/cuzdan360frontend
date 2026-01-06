@@ -89,6 +89,8 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
         // Return structured mock data that matches the interface
         return Promise.resolve({
             totalNetWorth: netWorth,
+            totalAssets: netWorth + 5000, // Mock value
+            totalDebts: 5000, // Mock value
             monthlyIncome: 5000,
             monthlyExpense: 3000,
             netWorthDistribution: assetAllocation.map(a => ({ label: a.name, value: a.value, percentage: 25, fill: a.fill })),
@@ -100,5 +102,37 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
         });
     }
 
-    return fetchAuth('/api/Dashboard/summary');
+    const response = await fetchAuth('/api/Dashboard/summary');
+    // Map backend DTO to frontend interface
+    return {
+        totalNetWorth: response.totalNetWorth,
+        totalAssets: response.totalAssets,
+        totalDebts: response.totalDebts,
+        monthlyIncome: response.monthlyIncome,
+        monthlyExpense: response.monthlyExpense,
+        netWorthDistribution: response.netWorthDistribution ? response.netWorthDistribution.map((d: any) => ({
+            label: d.label,
+            value: d.value,
+            percentage: d.percentage,
+            fill: d.fill // Backend might not send fill, but we map it if present
+        })) : [],
+        topCategories: response.topCategories ? response.topCategories.map((c: any) => ({ categoryName: c.categoryName, amount: c.amount })) : [],
+        last6MonthsTrend: response.last6MonthsTrend ? response.last6MonthsTrend.map((t: any) => ({
+            month: t.month,
+            year: t.year,
+            totalIncome: t.totalIncome,
+            totalExpense: t.totalExpense
+        })) : [],
+        sourceFlows: response.sourceFlows ? response.sourceFlows.map((s: any) => ({
+            sourceName: s.sourceName,
+            netFlow: s.netFlow
+        })) : [],
+        upcomingPayments: response.upcomingPayments ? response.upcomingPayments.map((p: any) => ({
+            title: p.title,
+            amount: p.amount,
+            nextPaymentDate: p.nextPaymentDate, // Ensure ISO string compatibility
+            daysRemaining: p.daysRemaining
+        })) : [],
+        recentTransactions: response.recentTransactions || []
+    };
 }

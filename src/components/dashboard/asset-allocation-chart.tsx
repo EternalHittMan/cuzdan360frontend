@@ -15,17 +15,30 @@ interface AssetAllocationChartProps {
 }
 
 export function AssetAllocationChart({ data }: AssetAllocationChartProps) {
-    // Generate colors dynamically if not present, or use css vars
+    // Ultrathink Color Mapping
+    const getColor = (label: string, index: number) => {
+        const l = label.toLowerCase();
+        if (l.includes("altın") || l.includes("emtia") || l.includes("gold")) return "hsl(45, 90%, 55%)"; // Gold/Amber
+        if (l.includes("nakit") || l.includes("cash")) return "hsl(145, 80%, 40%)"; // Green
+        if (l.includes("hisse") || l.includes("stock")) return "hsl(210, 90%, 55%)"; // Blue
+        if (l.includes("kripto") || l.includes("crypto") || l.includes("btc")) return "hsl(260, 90%, 65%)"; // Purple
+        if (l.includes("fon") || l.includes("fund")) return "hsl(180, 70%, 50%)"; // Cyan
+        if (l.includes("borç") || l.includes("debt") || l.includes("kredi")) return "hsl(0, 85%, 60%)"; // Red (Debt)
+        if (l.includes("diğer")) return "hsl(0, 0%, 60%)"; // Gray
+
+        return `hsl(var(--chart-${(index % 5) + 1}))`; // Fallback
+    };
+
     const chartData = data?.map((d, index) => ({
         ...d,
-        fill: d.fill || `hsl(var(--chart-${(index % 5) + 1}))`
+        fill: getColor(d.label, index)
     })) || [];
 
     const chartConfig = {
         value: {
-            label: "Value",
+            label: "Değer (TL)",
         },
-        ...Object.fromEntries(chartData.map(d => [d.label.toLowerCase(), { label: d.label }])),
+        ...Object.fromEntries(chartData.map(d => [d.label.toLowerCase(), { label: d.label, color: d.fill }])),
     } satisfies ChartConfig;
 
     if (chartData.length === 0) {

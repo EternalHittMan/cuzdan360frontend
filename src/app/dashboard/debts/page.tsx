@@ -7,22 +7,20 @@ import { PageHeader } from "@/components/layout/page-header";
 import { DebtsTable } from "@/components/debts/debts-table";
 import { BackgroundGradient } from '@/components/ui/background-gradient';
 import { AddDebtForm } from "@/components/debts/add-debt-form";
-import { getTransactions, deleteTransaction } from '@/lib/services/transactionService';
+import { getDebts, deleteDebt } from '@/lib/services/debtService';
 import { useToast } from "@/hooks/use-toast";
-import type { Transaction } from "@/lib/types";
+import type { UserDebt } from "@/lib/types";
 
 export default function DebtsPage() {
   const { toast } = useToast();
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [debts, setDebts] = useState<UserDebt[]>([]); // GÜNCELLENDİ: UserDebt[]
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchTransactions = useCallback(async () => {
+  const fetchDebts = useCallback(async () => { // GÜNCELLENDİ: fetchDebts
     try {
       setIsLoading(true);
-      const allTransactions = await getTransactions();
-      // Filter strictly for Debts (TransactionType = 1)
-      const debtTransactions = allTransactions.filter(t => t.transactionType === 1);
-      setTransactions(debtTransactions);
+      const data = await getDebts();
+      setDebts(data); // GÜNCELLENDİ
     } catch (error) {
       toast({
         variant: "destructive",
@@ -35,19 +33,19 @@ export default function DebtsPage() {
   }, [toast]);
 
   useEffect(() => {
-    fetchTransactions();
-  }, [fetchTransactions]);
+    fetchDebts(); // GÜNCELLENDİ
+  }, [fetchDebts]);
 
-  const handleDeleteTransaction = async (id: number) => {
+  const handleDeleteDebt = async (id: number) => { // GÜNCELLENDİ: handleDeleteDebt
     if (!confirm("Bu borcu silmek istediğinize emin misiniz?")) return;
 
     try {
-      await deleteTransaction(id);
+      await deleteDebt(id); // GÜNCELLENDİ: deleteDebt
       toast({
         title: "Başarılı",
         description: "Borç silindi.",
       });
-      fetchTransactions(); // Refresh list
+      fetchDebts(); // Refresh list
     } catch (error) {
       toast({
         variant: "destructive",
@@ -62,14 +60,14 @@ export default function DebtsPage() {
       <PageHeader title="Borç Yönetimi" />
       <main className="p-4 md:p-6">
         <div className="space-y-6">
-          <AddDebtForm onDebtAdded={fetchTransactions} />
+          <AddDebtForm onDebtAdded={fetchDebts} />
           <BackgroundGradient className="rounded-lg" animate={false}>
             <Card>
               <CardHeader>
                 <CardTitle>Tüm Borçlar</CardTitle>
               </CardHeader>
               <CardContent>
-                <DebtsTable transactions={transactions} onDelete={handleDeleteTransaction} />
+                <DebtsTable debts={debts} onDelete={handleDeleteDebt} />
               </CardContent>
             </Card>
           </BackgroundGradient>

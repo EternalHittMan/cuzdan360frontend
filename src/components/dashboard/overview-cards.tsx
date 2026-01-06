@@ -49,41 +49,45 @@ export function OverviewCards({ summary }: OverviewCardsProps) {
     {
       id: 'net-worth',
       title: 'Net Değer',
-      value: netWorth,
+      value: summary?.totalNetWorth || 0,
       icon: Wallet,
-      footer: <p className="text-xs text-muted-foreground">Güncel Bakiye</p>,
-      href: '/dashboard/investments',
+      footer: <p className="text-xs text-muted-foreground">Varlıklar - Borçlar</p>,
+      href: '/dashboard',
     },
     {
-      id: 'cash-flow',
-      title: 'Nakit Akışı (Bu Ay)',
-      value: cashFlow,
-      icon: Banknote,
-      footer: <p className="text-xs text-muted-foreground">Gelir - Gider</p>,
-    },
-    {
-      id: 'monthly-income', // Total Assets yerine Gelir koyalım daha anlamlı API verisiyle
-      title: 'Bu Ay Gelir',
-      value: summary?.monthlyIncome || 0,
+      id: 'total-assets',
+      title: 'Toplam Varlıklar',
+      value: summary?.totalAssets || 0,
       icon: CircleDollarSign,
       footer: (
         <div className="flex items-center text-xs text-muted-foreground">
           <ArrowUp className="h-3 w-3 text-primary" />
-          <span className="text-primary ml-1">Girişler</span>
+          <span className="text-primary ml-1">Varlıklar</span>
         </div>
       ),
+      href: '/dashboard/investments',
     },
     {
-      id: 'monthly-expense', // Total Debts yerine Gider koyalım
-      title: 'Bu Ay Gider',
-      value: summary?.monthlyExpense || 0,
+      id: 'total-debts',
+      title: 'Toplam Borçlar',
+      value: summary?.totalDebts || 0,
       icon: CreditCard,
       footer: (
         <div className="flex items-center text-xs text-muted-foreground">
           <ArrowDown className="h-3 w-3 text-destructive" />
-          <span className="text-destructive ml-1">Çıkışlar</span>
+          <span className="text-destructive ml-1">Borçlar</span>
         </div>
       ),
+      href: '/dashboard/debts',
+    },
+    {
+      id: 'monthly-income', // Or CashFlow if preferred, but Income is standard. Let's show Cash Flow?
+      // User wanted Net Worth prominently. 
+      // Let's show Cash Flow (Income - Expense) as the 4th card implies "Budget Performance"
+      title: 'Aylık Nakit Akışı',
+      value: cashFlow,
+      icon: Banknote,
+      footer: <p className="text-xs text-muted-foreground">Gelir - Gider</p>,
     },
   ];
 
