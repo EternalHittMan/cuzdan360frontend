@@ -217,3 +217,77 @@ export interface DashboardData {
     currencyRates: CurrencyRate[];
     newsFeed: NewsArticle[];
 }
+
+// === Financial Reports ===
+export interface FinancialReport {
+    totalNetWorth: number;
+    totalAssets: number;
+    totalDebts: number;
+    survivalMonths: number;
+    monthlyBurnRate: number;
+    savingsRate: number;
+    totalProfitLoss: number;
+    totalProfitLossPercent: number;
+
+    assetAllocation: {
+        assetType: string;
+        value: number;
+        percentage: number;
+        colorCode: string;
+    }[];
+
+    topExpenseCategories: {
+        categoryName: string;
+        amount: number;
+        percentage: number;
+    }[];
+
+    monthlyLayout: {
+        month: string;
+        income: number;
+        expense: number;
+        netChange: number;
+    }[];
+    categoryTrends: { month: string; categoryAmounts: { [key: string]: number } }[];
+    upcomingPayments: {
+        title: string;
+        amount: number;
+        dueDate: string;
+        daysLeft: number;
+    }[];
+
+    financialHealth: {
+        liquidityScore: number;
+        solvencyScore: number;
+        growthScore: number;
+        stabilityScore: number;
+        diversificationScore: number;
+    };
+    financialIdentity: string;
+
+    wealthProjection: {
+        date: string;
+        amount: number;
+        isProjected: boolean;
+    }[];
+
+    expenseStructure: {
+        fixedCosts: number;
+        variableCosts: number;
+        savings: number;
+        flexibilityScore: number;
+    };
+
+    weeklyTurnover: {
+        dayName: string;
+        amount: number;
+        dayIndex: number;
+    }[];
+
+    incomeSources: {
+        sourceName: string;
+        amount: number;
+        percentage: number;
+        colorCode: string;
+    }[];
+}
